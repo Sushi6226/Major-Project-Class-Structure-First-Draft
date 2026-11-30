@@ -14,8 +14,8 @@ class Planner
 {
     private:
         std::string studentName;
-        std::vector<Course> courses; // makes relationships with course
-        std::vector<StudySession> studySessions; //makes relationships with studysession
+        std::vector<Course> courses; // this makes relationships with course 
+        std::vector<StudySession> studySessions; //this makes relationships with studysession
 
     public:
         Planner(const std::string& studentName);
@@ -23,6 +23,6 @@ class Planner
         void addCourse(const Course& course);
         void addStudySession(const StudySession& session);
 
-        void showUpcomingWork() const;
-        void saveToFile(const std::string& filename) const;
+        void showUpcomingWork() const; // shows upcoming tasks
+        void saveToFile(const std::string& filename) const; // saves planner data to file so it can remember it even after the program is closed
 };
