@@ -21,9 +21,9 @@ class Course
 
         Course(const std::string& name, const std::string & instructor);
 
-        void addAssignment (const Assignment& task);
-        void markAssignmentComplete (const std::string& title);
-        void showAssignments() const;
+        void addAssignment (const Assignment& task); // it adds assignments to the course 
+        void markAssignmentComplete (const std::string& title); //it marks assignments whether its done or not 
+        void showAssignments() const; // revelas all the assignments
 
         std::string getName() const;
 

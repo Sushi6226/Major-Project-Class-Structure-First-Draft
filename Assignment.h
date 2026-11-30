@@ -18,8 +18,8 @@ class Assignment
         Assignment(const std::string& title, const std::string& dueDate);
 
         void markComplete();
-        void displayDetails() const;
+        void displayDetails() const; // it displays title, due date, status
 
-        std::string getDueDate() const;
+        std::string getDueDate() const; // it returns due date
         bool isCompleted() const; 
 };
