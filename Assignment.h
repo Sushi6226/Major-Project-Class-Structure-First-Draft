@@ -21,5 +21,5 @@ class Assignment
         void displayDetails() const;
 
         std::string getDueDate() const;
-        bool isCompleted() const;
+        bool isCompleted() const; 
 };
