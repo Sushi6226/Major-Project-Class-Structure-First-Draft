@@ -2,6 +2,9 @@
 #pragma once
 #include <string>
 
+// use time function???
+
+
 // Responsibility of StudySession.h:
 // Represents a student's study session.
 // Stores the topic, duration and session status.
