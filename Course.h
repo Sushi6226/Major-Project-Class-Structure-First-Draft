@@ -16,7 +16,8 @@ class Course
         std::string name;
         std::string instructor;
         std::vector <Assignment> assignments; // course should be able contain multiple assignment objects.
-
+        int courseId = 0; // unique id for each course
+        int credits = 0; 
     public:
 
         Course(const std::string& name, const std::string & instructor);
@@ -28,5 +29,18 @@ class Course
         std::string getName() const;
 
         const std::vector <Assignment>& getAssignments() const;
+
+        void setCourseDetails(int id, int credits);
+        int getId() const;
+        int getCredits() const;
+
+        int searchAssignment(int id) const; // index in assignments, or -1 if missing
+        bool removeAssignment(int id);
+        bool updateAssignment(const Assignment& task); // saves an edited copy with the same ID
+
+        double calculateProgress() const; // percentage of assignments completed
+        double calculateGrade() const; // average of graded assignments, or -1 if none
+        void showOverdueAssignments(const std::string& today) const;
+        std::string getSaveData() const; // course details followed by its assignment records
 
 };

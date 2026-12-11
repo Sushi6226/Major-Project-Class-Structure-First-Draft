@@ -28,4 +28,16 @@ class Assignment
         bool isCompleted() const; 
 
         // use get title yap ig 
+        std::string getTitle() const;
+        int getId() const;
+        int getEstimatedMinutes() const;
+        double getGrade() const;
+
+        void setStudyDetails(int id, int difficulty, int estimatedMinutes);
+        void updateAssignment(const std::string& title, const std::string& dueDate);
+        bool hasHigherPriority(const Assignment& other) const; // earlier deadline, then harder task
+        bool isOverdue(const std::string& today) const; // unfinished and due before today
+        void recordGrade(double percent);
+
+        std::string getSaveData() const; // one assignment record for the planner file
 };
