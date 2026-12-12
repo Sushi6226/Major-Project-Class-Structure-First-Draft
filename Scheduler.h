@@ -17,7 +17,7 @@ class Scheduler
     public:
         void setStudyTime(int minutes); // available minutes per day
         std::vector<Assignment> prioritizeAssignments(const std::vector<Course>& courses) const;
-        int calculateRequiredTime(const std::vector<Assignment>& tasks) const; // total unfinished minutes
+        int calculateRequiredTime( const std::vector<Assignment>& tasks) const; // total unfinished minutes
 
         void generateDailySchedule(const std::vector<Course>& courses, const std::string& date);
         void generateWeeklySchedule(const std::vector<Course>& courses, const std::string& firstDate);

@@ -41,3 +41,5 @@ class Assignment
 
         std::string getSaveData() const; // one assignment record for the planner file
 };
+
+

@@ -24,7 +24,7 @@ class Planner
     public:
         Planner(const std::string& studentName);
 
-        void addCourse(const Course& course);
+        void addCourse(const Course & course);
         void addStudySession(const StudySession& session);
 
         void showUpcomingWork() const; // shows upcoming tasks

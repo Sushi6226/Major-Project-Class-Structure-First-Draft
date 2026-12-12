@@ -18,5 +18,6 @@ class GradeBook
 
         double predictGrade(const Course& course, double futureScore) const; // try one more assignment
         double calculateRequiredScore(const Course& course, double targetGrade) const;
-        void showGrades(const std::vector<Course>& courses) const;
+        void showGrades(const std::vector<Course> & courses) const;
 };
+//
