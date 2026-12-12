@@ -13,5 +13,21 @@ void Course::addAssignment(const Assignment& task)
 
 void Course::showAssignments() const 
 {
+    std::cout << "Assignments for " << name << " (Instructor: " << instructor << "):" << std::endl;
     
+    for (const auto& assignment : assignments)
+        {
+            assignment.displayDetails();
+        }
+}
+
+void Course::markAssignmentComplete(const std::string& title)
+{
+    for (auto& assignment : assignments)
+    {
+        if (assignment.getDueDate() == title)
+            {
+                assignment.markComplete();
+            }
+    }
 }
