@@ -18,6 +18,10 @@ class StudySession
         int durationMinutes;
         bool started;
         bool finished;
+        int sessionId = 0;
+        int courseId = 0; // 0 until the session is linked to a course
+        std::string sessionDate;
+
 
     public:
         StudySession(const std::string& topic, int durationMinutes);
@@ -25,5 +29,10 @@ class StudySession
         void start(); // start of study session
         void finish(); // end of study session
         void displayDetails() const; // shows session info along with its tipic and course name
+        
+        void setSessionDetails(int id, int courseId, const std::string& date);
+        int getDuration() const; // minutes entered for this session
+        bool isFinished() const;
+        std::string getSaveData() const; // includes IDs, date, topic, minutes and status
 
 };
