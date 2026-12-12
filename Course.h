@@ -34,12 +34,12 @@ class Course
         int getId() const;
         int getCredits() const;
 
-        int searchAssignment(int id) const; // index in assignments, or -1 if missing
+        int searchAssignment(int id) const; // index in assignments or -1 is missing
         bool removeAssignment(int id);
         bool updateAssignment(const Assignment& task); // saves an edited copy with the same ID
 
         double calculateProgress() const; // percentage of assignments completed
-        double calculateGrade() const; // average of graded assignments, or -1 if none
+        double calculateGrade() const; // average of graded assignments, or -1 is none
         void showOverdueAssignments(const std::string& today) const;
         std::string getSaveData() const; // course details followed by its assignment records
 
