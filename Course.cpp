@@ -1,4 +1,5 @@
 #include "Course.h"
+#include <iostream>
 
 Course::Course(const std::string& name, const std::string& instructor)
 {
@@ -25,9 +26,9 @@ void Course::markAssignmentComplete(const std::string& title)
 {
     for (auto& assignment : assignments)
     {
-        if (assignment.getDueDate() == title)
-            {
-                assignment.markComplete();
-            }
+        if (assignment.getTitle() == title)
+        {
+            assignment.markComplete();
+        }
     }
 }
