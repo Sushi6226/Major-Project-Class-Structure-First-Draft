@@ -33,7 +33,7 @@ void Assignment::markComplete()
 
 void Assignment::displayDetails() const
 {
-    // TODO 2: Print the title, due date and a status word on one line.
+
     std::cout << title << " Due: " << dueDate << " Status: " << (completed ? "Completed" : "incomplete") << std::endl;
 }
 
