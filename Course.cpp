@@ -32,3 +32,70 @@ void Course::markAssignmentComplete(const std::string& title)
         }
     }
 }
+
+
+void Course::setCourseDetails(int id, int credits)
+{
+    courseId = id;
+    this->credits = credits;
+}
+
+int Course::getCredits() const
+{
+    return credits;
+}
+
+void Course::showCourseInfo() const
+{
+    std::cout << "Course: " << name << "\nInstructor: " << instructor
+              << "\nCredits: " << credits << '\n';
+}
+
+void Course::recordAssignmentGrade()
+{
+    if (assignments.empty())
+    {
+        std::cout << "Add an assignment first.\n";
+        return;
+    }
+
+    for (std::size_t i = 0; i < assignments.size(); i++)
+        std::cout << i + 1 << ". " << assignments[i].getTitle() << '\n';
+
+    std::size_t number;
+    std::cout << "Assignment number: ";
+    if (!(std::cin >> number) || number < 1 || number > assignments.size())
+    {
+        std::cout << "Invalid assignment number.\n";
+        return;
+    }
+
+    double grade;
+    std::cout << "Grade (0-100): ";
+    if (std::cin >> grade && grade >= 0 && grade <= 100)
+    {
+        assignments[number - 1].recordGrade(grade);
+        std::cout << "Grade recorded.\n";
+    }
+    else
+        std::cout << "Enter a grade from 0 to 100.\n";
+}
+
+double Course::calculateGrade() const
+{
+    double total = 0;
+    int count = 0;
+
+    for (const Assignment& task : assignments)
+    {
+        if (task.getGrade() >= 0)
+        {
+            total += task.getGrade();
+            count++;
+        }
+    }
+
+    if (count == 0)
+        return -1;
+    return total / count;
+}
