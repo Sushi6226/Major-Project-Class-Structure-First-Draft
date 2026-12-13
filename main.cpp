@@ -1,24 +1,46 @@
 #include <iostream>
+#include <string>
 #include "Assignment.h"
 #include "Course.h"
 
 int main()
 {
-    Course programming("C++ Programming", "Dr. Smith");
-    Assignment quiz("Quiz Review", "2026-12-15");
-    Assignment lab("Lab 1", "2026-12-17");
+    std::string courseName;
+    std::string instructor;
+    std::string title;
+    std::string dueDate;
 
-    programming.addAssignment(quiz);
-    programming.addAssignment(lab);
+    std::cout << "Enter the course name: ";
+    std::getline(std::cin, courseName);
 
-    std::cout << "Before completion\n";
-    programming.showAssignments();
+    std::cout << "Enter the instructor's name: ";
+    std::getline(std::cin, instructor);
 
-    programming.markAssignmentComplete("Lab 1");
+    Course course(courseName, instructor);
 
-    std::cout << "\nAfter completion\n";
-    programming.showAssignments();
+    while (true)
+    {
+        std::cout << "Enter an assignment title: (press Enter without typing if completed) ";
+        std::getline(std::cin, title);
+
+        if (title.empty() || !std::cin)
+        {
+            break;
+        }
+
+        std::cout << "Enter the due date (YYYY-MM-DD): ";
+        if (!std::getline(std::cin, dueDate))
+        {
+            break;
+        }
+
+        Assignment task(title, dueDate);
+        course.addAssignment(task);
+    }
+
+    std::cout << "\n";
+    course.showAssignments();
+
     return 0;
-    
 
 }

@@ -37,5 +37,13 @@ void Assignment::displayDetails() const
     std::cout << title << " Due: " << dueDate << " Status: " << (completed ? "Completed" : "incomplete") << std::endl;
 }
 
+void Assignment::recordGrade(double percent)
+{
+    grade = percent;
+}
 
+double Assignment::getGrade() const
+{
+    return grade;
+}
 

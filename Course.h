@@ -42,6 +42,7 @@ class Course
         double calculateGrade() const; // average of graded assignments, or -1 is none
         void showOverdueAssignments(const std::string& today) const;
         std::string getSaveData() const; // course details followed by its assignment records
-
+        void showCourseInfo() const;
+        void recordAssignmentGrade();
 };
 //
