@@ -93,7 +93,7 @@ int main()
             if (average < 0)
                 cout << "No grades recorded yet.\n";
             else
-                cout << "Average: " << average << "%\n"
+                cout << "\nAverage: " << average << "%\n"
                      << "Letter grade: " << gradeBook.calculateLetterGrade(average)
                      << "\nGPA: " << gradeBook.calculateGPA(courses) << '\n';
         }
