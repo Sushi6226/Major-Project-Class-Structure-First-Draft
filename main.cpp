@@ -21,11 +21,12 @@ int main()
                  << "7. View Performance Report\n9. Save Data\n0. Save and Exit\n";
         else if (menu == "1")
             cout << "\nManage Courses\n1. Add course\n2. View course information\n";
+               
         else if (menu == "2")
-            cout << "\nManage Assignments\n1. Add assignment\n2. View assignments\n"
-                 << "3. Record assignment grade\n";
+            cout << "\nManage Assignments\n1. Add assignment\n2. View assignments\n";
         else
-            cout << "\nGrades and GPA\n1. View average, letter grade and GPA\n";
+            cout << "\nGrades and GPA\n1. View average, letter grade and GPA\n"
+                 << "2. Record or update an assignment grade\n";
 
         if (menu != "main") cout << "9. Back\n0. Quit\n"; // number 9 for back so if i add more features i can just and another option 
         cout << "Choice: ";
@@ -85,7 +86,7 @@ int main()
         }
         else if (menu == "2" && choice == "2")
             courses[0].showAssignments();
-        else if (menu == "2" && choice == "3")
+        else if (menu == "6" && choice == "2")
             courses[0].recordAssignmentGrade();
         else if (menu == "6" && choice == "1")
         {
