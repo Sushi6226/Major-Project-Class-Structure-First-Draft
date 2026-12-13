@@ -34,7 +34,7 @@ void Assignment::markComplete()
 void Assignment::displayDetails() const
 {
 
-    std::cout << title << "\nDue: " << dueDate << " Status: " << (completed ? "Completed" : "incomplete") << std::endl;
+    std::cout << title << " | Due: " << dueDate << " | Status: " << (completed ? "Completed" : "incomplete") << std::endl;
 }
 
 void Assignment::recordGrade(double percent)

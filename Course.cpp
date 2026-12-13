@@ -59,16 +59,16 @@ void Course::recordAssignmentGrade()
         return;
     }
 
-        for (std::size_t i = 0; i < assignments.size(); i++)
-    {
-        double grade = assignments[i].getGrade();
-        std::cout << i + 1 << ". " << assignments[i].getTitle() << " - ";
+    for (std::size_t i = 0; i < assignments.size(); i++)
+        {
+            double grade = assignments[i].getGrade();
+            std::cout << i + 1 << ". " << assignments[i].getTitle() << " - ";
 
-        if (grade < 0)
-            std::cout << "Ungraded\n";
-        else
-            std::cout << grade << "%\n";
-    }
+            if (grade < 0)
+                std::cout << "Ungraded\n";
+            else
+                std::cout << grade << "%\n";
+        }
 
     std::size_t number;
     std::cout << "\nAssignment number: ";
