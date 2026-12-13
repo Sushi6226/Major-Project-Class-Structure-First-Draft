@@ -27,7 +27,7 @@ int main()
         else
             cout << "\nGrades and GPA\n1. View average, letter grade and GPA\n";
 
-        if (menu != "main") cout << "9. Back\n0. Quit\n";
+        if (menu != "main") cout << "9. Back\n0. Quit\n"; // number 9 for back so if i add more features i can just and another option 
         cout << "Choice: ";
         if (!(cin >> choice)) break;
 
