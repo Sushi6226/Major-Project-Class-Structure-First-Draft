@@ -36,7 +36,7 @@ int main()
             if (choice == "1" || choice == "2" || choice == "6")
                 menu = choice;
             else if (choice == "3" || choice == "4" || choice == "5" ||
-                     choice == "7" || choice == "9" || choice == "0")
+                     choice == "7" || choice == "9" || choice == "0") // will be changed depending on the fetures added 
                 cout << "This feature is not ready yet.\n";
             else
                 cout << "Invalid choice.\n";

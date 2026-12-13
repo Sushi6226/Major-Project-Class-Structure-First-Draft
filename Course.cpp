@@ -14,7 +14,7 @@ void Course::addAssignment(const Assignment& task)
 
 void Course::showAssignments() const 
 {
-    std::cout << "Assignments for " << name << " (Instructor: " << instructor << "):" << std::endl;
+    std::cout << "\nAssignments for " << name << " (Instructor: " << instructor << "):" << std::endl;
     
     for (const auto& assignment : assignments)
         {
@@ -47,7 +47,7 @@ int Course::getCredits() const
 
 void Course::showCourseInfo() const
 {
-    std::cout << "Course: " << name << "\nInstructor: " << instructor
+    std::cout << "\nCourse: " << name << "\nInstructor: " << instructor
               << "\nCredits: " << credits << '\n';
 }
 
@@ -55,7 +55,7 @@ void Course::recordAssignmentGrade()
 {
     if (assignments.empty())
     {
-        std::cout << "Add an assignment first.\n";
+        std::cout << "\nAdd an assignment first.\n";
         return;
     }
 
@@ -63,10 +63,10 @@ void Course::recordAssignmentGrade()
         std::cout << i + 1 << ". " << assignments[i].getTitle() << '\n';
 
     std::size_t number;
-    std::cout << "Assignment number: ";
+    std::cout << "\nAssignment number: ";
     if (!(std::cin >> number) || number < 1 || number > assignments.size())
     {
-        std::cout << "Invalid assignment number.\n";
+        std::cout << "\nInvalid assignment number.\n";
         return;
     }
 
