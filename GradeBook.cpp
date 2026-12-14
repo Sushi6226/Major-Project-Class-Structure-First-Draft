@@ -19,7 +19,7 @@ double GradeBook::calculateGPA(const std::vector<Course>& courses) const
         double grade = course.calculateGrade();
         if (grade < 0) continue;
 
-        // Each cutoff reached earns one grade point, up to four.
+        // Each cutoff increase one grade point max upto 4.
         for (int cutoff : letterCutoffs)
         {
             if (grade >= cutoff)
