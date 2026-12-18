@@ -17,6 +17,7 @@ class Assignment
         int difficulty = 1; // 1 for easy, 2 for medium and 3 for hard
         int estimatedMinutes = 0;
         double grade = -1; // -1 means failed and 0 is a real score
+        
 
     public:
         Assignment(const std::string& title, const std::string& dueDate);

@@ -1,5 +1,7 @@
 #include "Assignment.h"
 #include <iostream>
+#include <limits>
+#include <sstream>
 
 Assignment::Assignment(const std::string& title, const std::string& dueDate)
 {
@@ -46,4 +48,14 @@ double Assignment::getGrade() const
 {
     return grade;
 }
+std::string Assignment::getSaveData() const
+{
+    std::ostringstream data;
+    data.precision(std::numeric_limits<double>::max_digits10);
 
+    data << title << '\n'
+         << dueDate << '\n'
+         << completed << ' ' << grade << '\n';
+
+    return data.str();
+}
