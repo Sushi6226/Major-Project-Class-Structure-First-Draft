@@ -1,5 +1,6 @@
 #include "Course.h"
 #include <iostream>
+#include <sstream>
 
 Course::Course(const std::string& name, const std::string& instructor)
 {
@@ -106,4 +107,18 @@ double Course::calculateGrade() const
     if (count == 0)
         return -1;
     return total / count;
+}
+
+std::string Course::getSaveData() const
+{
+    std::ostringstream data;
+
+    data << name << '\n'
+         << instructor << '\n'
+         << credits << ' ' << assignments.size() << '\n';
+
+    for (const Assignment& task : assignments)
+        data << task.getSaveData();
+
+    return data.str();
 }

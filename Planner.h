@@ -22,13 +22,15 @@ class Planner
         GradeBook gradeBook;
 
     public:
-        Planner(const std::string& studentName);
+                Planner(const std::string& studentName);
+        std::vector<Course>& getCourses();
 
         void addCourse(const Course & course);
         void addStudySession(const StudySession& session);
 
-        void showUpcomingWork() const; // shows upcoming tasks
-        void saveToFile(const std::string& filename) const; // saves planner data to file so it can remember it even after the program is closed
+        void showUpcomingWork() const;
+        bool saveToFile(const std::string& filename) const;
+        
         int searchCourse(int id) const; // index in courses, or -1 if missing
         bool removeCourse(int id);
         Course& getCourse(int index); // edit the stored course after a successful search
