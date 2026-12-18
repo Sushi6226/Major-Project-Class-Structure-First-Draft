@@ -88,7 +88,7 @@ bool Planner::loadFromFile(const std::string& filename)
 
             if (completed)
                 task.markComplete();
-
+                            
             if (grade >= 0)
                 task.recordGrade(grade);
 
