@@ -59,9 +59,10 @@ double GradeBook::predictGrade(const Course& course, const std::vector<double>& 
     return total / tasks.size();
 }
 
+
 double GradeBook::calculateRequiredScore(const Course& course, double targetGrade) const
 {
-    const std::vector<Assignment>& tasks = course.getAssignments();
+    const std::vector<Assignment>& tasks = course.getAssignments(); 
     double earned = 0;
     int remaining = 0;
 

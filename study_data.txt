@@ -1,10 +1,16 @@
 1
 Maths 
 mr.smith
-5 2
+5 4
 Lab 1 
 12/23
-0 -1
+0 95
 Homework 1 
 12/15
+0 75
+Lab 2
+12/31
+0 -1
+Assignment 1
+12/26
 0 -1
