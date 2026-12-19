@@ -13,6 +13,11 @@ void Course::addAssignment(const Assignment& task)
     assignments.push_back(task);
 }
 
+const std::vector<Assignment>& Course::getAssignments() const
+{
+    return assignments;
+}
+
 void Course::showAssignments() const 
 {
     std::cout << "\nAssignments for " << name << " (Instructor: " << instructor << "):" << std::endl;

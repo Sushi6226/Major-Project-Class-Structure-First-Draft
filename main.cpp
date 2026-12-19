@@ -1,10 +1,34 @@
 #include <iostream>
 #include <fstream>
 #include <limits>
+#include <sstream>
 #include "GradeBook.h"
 #include "Planner.h"
 
 using namespace std;
+
+double readScore(const string& prompt)
+{
+    string line;
+
+    while (true)
+    {
+        cout << prompt;
+
+        if (!getline(cin >> ws, line))
+            return -1;
+
+        istringstream input(line);
+        double score;
+        char extra;
+
+        // Reject extra text such as "80abc".
+        if (input >> score && !(input >> extra) && score >= 0 && score <= 100)
+            return score;
+
+        cout << "Enter a number from 0 to 100.\n";
+    }
+}
 
 int main()
 {
@@ -39,8 +63,10 @@ int main()
             cout << "\nManage Assignments\n1. Add assignment\n2. View assignments\n";
 
         else
-            cout << "\nGrades and GPA\n1. View average, letter grade and GPA\n"
-                 << "2. Record or update an assignment grade\n";
+            cout << "\nGrades and GPA\n1. View Average, Letter Grade and GPA\n"
+                 << "2. Record or Update Assignment Grade\n"
+                 << "3. Predict Future Grade\n"
+                 << "4. Calculate Required Score\n";
 
         if (menu != "main")
             cout << "9. Back\n0. Save\n";
@@ -154,6 +180,100 @@ int main()
                      << gradeBook.calculateLetterGrade(average)
                      << "\nGPA: "
                      << gradeBook.calculateGPA(courses) << '\n';
+        }
+
+                else if (menu == "6" && (choice == "3" || choice == "4"))
+        {
+            const Course& course = courses[0];
+            const vector<Assignment>& tasks = course.getAssignments();
+
+            if (tasks.empty())
+            {
+                cout << "Add an assignment first.\n";
+                continue;
+            }
+
+            int remaining = 0;
+
+            for (const Assignment& task : tasks)
+            {
+                double grade = task.getGrade();
+
+                if (grade == -1)
+                    remaining++;
+
+                if (choice == "3")
+                {
+                    cout << task.getTitle() << " - ";
+
+                    if (grade == -1)
+                        cout << "Ungraded\n";
+                    else
+                        cout << grade << "%\n";
+                }
+            }
+
+            if (choice == "3")
+            {
+                vector<double> expectedScores;
+
+                for (const Assignment& task : tasks)
+                {
+                    if (task.getGrade() == -1)
+                    {
+                        double score = readScore("Expected score for " + task.getTitle() + " (0-100): ");
+
+                        if (score == -1)
+                            return 0;
+
+                        expectedScores.push_back(score);
+                    }
+                }
+
+                double current = course.calculateGrade();
+                double predicted = gradeBook.predictGrade(course, expectedScores);
+                string letter = gradeBook.calculateLetterGrade(predicted);
+
+                int gpa = 0;
+
+                if (letter == "A") gpa = 4;
+                else if (letter == "B") gpa = 3;
+                else if (letter == "C") gpa = 2;
+                else if (letter == "D") gpa = 1;
+
+                if (remaining == 0)
+                    cout << "All assignments are graded.\n";
+
+                if (current == -1)
+                    cout << "Current average: No grades recorded yet.\n";
+                else
+                    cout << "Current average: " << current << "%\n";
+
+                cout << "Predicted average: " << predicted << "%\n"
+                     << "Predicted letter grade: " << letter << '\n'
+                     << "Predicted GPA: " << gpa << '\n';
+
+                if (current != -1)
+                    cout << "Difference: " << predicted - current << " percentage points\n";
+            }
+
+            else if (remaining == 0)
+                cout << "All assignments are graded. No scores remain.\n";
+
+            else
+            {
+                double target = readScore("Target course grade (0-100): ");
+
+                if (target == -1)
+                    return 0;
+
+                double needed = gradeBook.calculateRequiredScore(course, target);
+
+                if (needed > 100)
+                    cout << "Target is impossible even with 100% on every remaining assignment.\n";
+                else
+                    cout << "Required average on remaining assignments: " << needed << "%\n";
+            }
         }
 
         else

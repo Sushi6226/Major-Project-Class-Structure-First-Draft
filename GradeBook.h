@@ -16,8 +16,7 @@ class GradeBook
         std::string calculateLetterGrade(double percent) const;
         double calculateGPA(const std::vector<Course>& courses) const; // weighted by course credits
 
-        double predictGrade(const Course& course, double futureScore) const; // try one more assignment
+       double predictGrade(const Course& course, const std::vector<double>& expectedScores) const; // try one more assignment
         double calculateRequiredScore(const Course& course, double targetGrade) const;
         void showGrades(const std::vector<Course> & courses) const;
 };
-//
